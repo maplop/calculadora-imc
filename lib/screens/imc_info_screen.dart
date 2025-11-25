@@ -1,73 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:imc_calculator/core/app_colors.dart';
-
-class BmiResult {
-  final double bmi;
-  final String category;
-  final String message;
-
-  BmiResult({required this.bmi, required this.category, required this.message});
-}
-
-class BmiCategory {
-  final String name;
-  final String range;
-  final Color color;
-
-  BmiCategory({required this.name, required this.range, required this.color});
-}
-
-BmiResult calculateBmi(double height, int weight) {
-  final heightM = height / 100;
-  final bmi = weight / (heightM * heightM);
-  final bmiRounded = double.parse(bmi.toStringAsFixed(1));
-
-  String category = "";
-  String message = "";
-
-  if (bmi < 18.5) {
-    category = "Bajo Peso";
-    message = "Tu IMC indica bajo peso. Consulta un nutricionista.";
-  } else if (bmi < 25) {
-    category = "Saludable";
-    message = "¡Excelente! Tu IMC está en el rango saludable.";
-  } else if (bmi < 30) {
-    category = "Sobrepeso";
-    message = "Tu IMC indica sobrepeso. Mejora dieta y actividad física.";
-  } else if (bmi < 35) {
-    category = "Obesidad I";
-    message = "Obesidad grado I. Recomendable consultar un profesional.";
-  } else if (bmi < 40) {
-    category = "Obesidad II";
-    message = "Obesidad grado II. Busca asistencia médica.";
-  } else {
-    category = "Obesidad III";
-    message = "Obesidad severa. Necesitas atención médica urgente.";
-  }
-
-  return BmiResult(bmi: bmiRounded, category: category, message: message);
-}
-
-final List<BmiCategory> bmiCategories = [
-  BmiCategory(name: "Bajo Peso", range: "< 18.5", color: Colors.blue),
-  BmiCategory(name: "Saludable", range: "18.5 - 24.9", color: Colors.green),
-  BmiCategory(name: "Sobrepeso", range: "25 - 29.9", color: Colors.orange),
-  BmiCategory(
-    name: "Obesidad I",
-    range: "30 - 34.9",
-    color: const Color(0xFFEE4714),
-  ),
-  BmiCategory(
-    name: "Obesidad II",
-    range: "35 - 39.9",
-    color: const Color(0xFFD12D21),
-  ),
-  BmiCategory(
-    name: "Obesidad III",
-    range: "≥ 40",
-    color: const Color(0xFFA10202),
-  ),
-];
+import 'package:imc_calculator/core/utils/imc_calculator.dart';
 
 class ImcInfoScreen extends StatelessWidget {
   final String gender;
@@ -85,7 +18,7 @@ class ImcInfoScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final result = calculateBmi(height, weight);
+    final result = calculateImc(height, weight);
 
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -134,7 +67,7 @@ class ImcInfoScreen extends StatelessWidget {
                 message: result.message,
               ),
               SizedBox(height: 18),
-              BmiCategoriesList(activeCategory: result.category),
+              ImcCategoriesList(activeCategory: result.category),
             ],
           ),
         ),
@@ -143,10 +76,10 @@ class ImcInfoScreen extends StatelessWidget {
   }
 }
 
-class BmiCategoriesList extends StatelessWidget {
+class ImcCategoriesList extends StatelessWidget {
   final String activeCategory;
 
-  const BmiCategoriesList({super.key, required this.activeCategory});
+  const ImcCategoriesList({super.key, required this.activeCategory});
 
   @override
   Widget build(BuildContext context) {
@@ -418,25 +351,29 @@ class PersonalInformation extends StatelessWidget {
                   ),
                 ),
                 SizedBox(width: 26),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      "Información Personal".toUpperCase(),
-                      style: TextStyle(
-                        color: Colors.black38,
-                        fontWeight: FontWeight.w500,
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        "Información Personal".toUpperCase(),
+                        style: TextStyle(
+                          color: Colors.black38,
+                          fontWeight: FontWeight.w500,
+                        ),
+                        softWrap: true, // ← no es obligatorio, pero ayuda
+                        overflow: TextOverflow.visible,
                       ),
-                    ),
-                    Text(
-                      gender,
-                      style: TextStyle(
-                        fontSize: 24,
-                        fontWeight: FontWeight.w700,
-                        color: AppColors.secondary,
+                      Text(
+                        gender,
+                        style: TextStyle(
+                          fontSize: 24,
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.secondary,
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ],
             ),

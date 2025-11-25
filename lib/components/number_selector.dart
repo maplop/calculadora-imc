@@ -65,7 +65,7 @@ class _NumberSelectorState extends State<NumberSelector> {
             ),
             SizedBox(height: 18),
             Row(
-              mainAxisAlignment: MainAxisAlignment.center,
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
                 FloatingActionButton(
                   heroTag: null,
@@ -78,7 +78,7 @@ class _NumberSelectorState extends State<NumberSelector> {
                   backgroundColor: Color(0XFFFFE0B2),
                   child: Icon(Icons.remove, color: AppColors.accent, size: 34),
                 ),
-                SizedBox(width: 16),
+                SizedBox(width: 8),
                 FloatingActionButton(
                   heroTag: null,
                   elevation: 0,
